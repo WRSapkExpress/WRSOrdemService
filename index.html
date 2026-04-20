@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRS APK EXPRESS - Ordem de Serviço Profissional</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 5px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: #334155;
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    font-family: 'Inter', monospace;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: currentColor;
+    background: #3b4a66;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.btn-secondary {
+    background: #475569;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5b6d8c;
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-warning {
+    background: #f59e0b;
+    color: #0f172a;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+.btn-info {
+    background: #06b6d4;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #0891b2;
+}
+
+.preview {
+    background: white;
+    color: #1e293b;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    font-family: 'Inter', monospace;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.perfil-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.foto-perfil {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    overflow: hidden;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+.foto-perfil:hover {
+    transform: scale(1.05);
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-perfil span {
+    font-size: 3rem;
+}
+
+.btn-trocar-foto {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    margin-top: 5px;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.btn-trocar-foto:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.cliente-item {
+    background: #334155;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cliente-item:hover {
+    background: #3b4a66;
+    transform: translateX(5px);
+}
+
+.cliente-info {
+    flex: 1;
+}
+
+.cliente-nome {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.cliente-veiculo {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.btn-pequeno {
+    width: auto;
+    padding: 5px 12px;
+    margin: 0;
+    font-size: 0.7rem;
+    border-radius: 8px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-group button {
+    flex: 1;
+    margin-top: 0;
+}
+
+.barra-ferramentas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.barra-ferramentas input {
+    flex: 1;
+    margin-top: 0;
+}
+
+.contador {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 10px;
+    text-align: center;
+}
+
+#uploadFoto {
+    display: none;
+}
+
+.dica-enter {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.pix-field {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.pix-field label {
+    color: #10b981;
+}
+
+.entrega-field {
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.entrega-field label {
+    color: #06b6d4;
+}
+
+/* Estilos do Histórico */
+.historico-item {
+    background: #0f172a;
+    border-left: 4px solid #38bdf8;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.historico-item:hover {
+    transform: translateX(5px);
+    background: #1e293b;
+}
+
+.historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #334155;
+}
+
+.historico-data {
+    color: #38bdf8;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.historico-servico {
+    margin-top: 8px;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.historico-servico strong {
+    color: #94a3b8;
+}
+
+.historico-valor {
+    color: #10b981;
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.historico-mecanico {
+    font-size: 0.7rem;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.btn-ver-os {
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin-top: 8px;
+    width: auto;
+}
+
+.btn-ver-os:hover {
+    background: #0ea5e9;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #1e293b;
+    max-width: 650px;
+    margin: 30px auto;
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid #38bdf8;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #334155;
+}
+
+.modal-header h3 {
+    color: #38bdf8;
+    font-size: 1.2rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    padding: 0 10px;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+
+.lista-historico {
+    max-height: 550px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.lista-historico::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-historico::-webkit-scrollbar-track {
+    background: #334155;
+    border-radius: 10px;
+}
+
+.lista-historico::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 10px;
+}
+
+.resumo-cliente {
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.resumo-cliente p {
+    margin: 5px 0;
+    font-size: 0.85rem;
+}
+
+.total-gasto {
+    color: #10b981;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-row button {
+    flex: 1;
+    margin-top: 0;
+}
+
+.frase-agradecimento {
+    text-align: center;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+    color: #0ea5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="perfil-area">
+    <div class="foto-perfil" id="fotoPerfil" onclick="document.getElementById('uploadFoto').click()">
+        <span id="fotoEmoji">🔧</span>
+        <img id="fotoImg" style="display: none;" alt="Logo WRS">
+    </div>
+    <div class="btn-trocar-foto" onclick="document.getElementById('uploadFoto').click()">📷 Trocar Logo</div>
+    <input type="file" id="uploadFoto" accept="image/jpeg,image/png,image/jpg">
+    <div class="logo-text">WRS APK EXPRESS</div>
+    <div class="subtitle">Sistema profissional de ordens de serviço</div>
+</div>
+
+<h1>🏍️ Ordem de Serviço</h1>
+
+<div class="card">
+    <h3 style="margin-bottom: 15px;">📝 Nova Ordem de Serviço</h3>
+    
+    <label>👤 Nome do Cliente *</label>
+    <input type="text" id="cliente" placeholder="Digite o nome completo" autocomplete="off">
+    
+    <label>🔢 Placa do Veículo *</label>
+    <input type="text" id="placa" placeholder="ABC-1234 ou ABC1E23" maxlength="8">
+    <div class="status" id="placaStatus"></div>
+    
+    <label>🏍️ Veículo (Modelo/Ano/Cor) *</label>
+    <input type="text" id="veiculo" placeholder="Ex: Honda CG 160 2022 - Preta">
+    
+    <label>⚠️ Descrição do Problema/Serviço *</label>
+    <textarea id="problema" placeholder="Digite cada serviço em uma linha. Use ENTER para adicionar mais serviços..."></textarea>
+    <div class="dica-enter">💡 Dica: Pressione ENTER para adicionar nova linha</div>
+    
+    <label>💰 Valor (R$) *</label>
+    <input type="number" id="valor" step="0.01" placeholder="0,00">
+    
+    <div class="entrega-field">
+        <label>📅 Data e Hora Prevista para Entrega *</label>
+        <input type="datetime-local" id="dataEntrega">
+    </div>
+    
+    <div class="pix-field">
+        <label>💳 Chave PIX para Pagamento</label>
+        <input type="text" id="chavePix" placeholder="CPF, CNPJ, E-mail, Telefone ou Aleatória">
+        
+        <label style="margin-top: 10px;">👨‍🔧 Nome do Mecânico Responsável</label>
+        <input type="text" id="mecanico" placeholder="Digite o nome do mecânico">
+    </div>
+    
+    <div class="button-row">
+        <button onclick="gerarOS()" id="btnGerar">🔧 Gerar Ordem de Serviço</button>
+        <button onclick="limparFormulario()" class="btn-warning">🗑️ Limpar Formulário</button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="barra-ferramentas">
+        <input type="text" id="buscarCliente" placeholder="🔍 Buscar cliente...">
+        <button onclick="buscarCliente()" class="btn-secondary" style="width: auto; padding: 12px 20px;">Buscar</button>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="font-size: 1rem;">📇 Meus Clientes</h3>
+        <button onclick="limparTodosClientes()" class="btn-danger btn-pequeno" style="margin:0;">🗑️ Limpar Todos</button>
+    </div>
+    
+    <div id="listaClientes" style="max-height: 300px; overflow-y: auto;"></div>
+    <div class="contador" id="contadorClientes"></div>
+</div>
+
+<div id="resultado" class="card" style="display:none;">
+    <div class="preview" id="osPreview"></div>
+    <div class="button-group">
+        <button onclick="baixarPDF()">📄 Baixar PDF</button>
+        <button onclick="enviarWhats()">📲 Enviar WhatsApp</button>
+    </div>
+    <div class="button-group">
+        <button onclick="salvarClienteAtual()" class="btn-success">💾 Salvar no Histórico</button>
+        <button onclick="fecharPreview()" class="btn-secondary">✖️ Fechar</button>
+    </div>
+</div>
+
+<!-- Modal de Histórico -->
+<div id="modalHistorico" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalClienteNome">Histórico de Serviços</h3>
+            <button class="close-modal" onclick="fecharModal()">&times;</button>
+        </div>
+        <div id="listaHistorico" class="lista-historico"></div>
+    </div>
+</div>
+
+<!-- Modal para visualizar OS completa -->
+<div id="modalOSCompleta" class="modal">
+    <div class="modal-content" style="max-width: 550px;">
+        <div class="modal-header">
+            <h3>📄 Ordem de Serviço Completa</h3>
+            <button class="close-modal" onclick="fecharModalOS()">&times;</button>
+        </div>
+        <div id="osCompletaPreview" style="background: white; color: #1e293b; padding: 20px; border-radius: 12px;"></div>
+        <button onclick="baixarPDFModal()" style="margin-top: 15px;">📄 Baixar este PDF</button>
+    </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+// ==================== FOTO DE PERFIL ====================
+let fotoPerfilUrl = localStorage.getItem("foto_perfil_wrs") || "";
+let osCompletaHTML = "";
+
+function carregarFotoPerfil() {
+    if(fotoPerfilUrl) {
+        const fotoImg = document.getElementById("fotoImg");
+        const fotoEmoji = document.getElementById("fotoEmoji");
+        fotoImg.src = fotoPerfilUrl;
+        fotoImg.style.display = "block";
+        fotoEmoji.style.display = "none";
+    }
+}
+
+document.getElementById("uploadFoto").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if(file && (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/jpg")) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const fotoImg = document.getElementById("fotoImg");
+            const fotoEmoji = document.getElementById("fotoEmoji");
+            fotoImg.src = event.target.result;
+            fotoImg.style.display = "block";
+            fotoEmoji.style.display = "none";
+            fotoPerfilUrl = event.target.result;
+            localStorage.setItem("foto_perfil_wrs", fotoPerfilUrl);
+        };
+        reader.readAsDataURL(file);
+    } else {
+        alert("Selecione uma imagem JPEG, PNG ou JPG");
+    }
+});
+
+// ==================== LIMPAR FORMULÁRIO ====================
+function limparFormulario() {
+    if(confirm("Deseja limpar todos os campos do formulário?")) {
+        document.getElementById("cliente").value = "";
+        document.getElementById("placa").value = "";
+        document.getElementById("veiculo").value = "";
+        document.getElementById("problema").value = "";
+        document.getElementById("valor").value = "";
+        document.getElementById("chavePix").value = "";
+        document.getElementById("mecanico").value = "";
+        document.getElementById("dataEntrega").value = "";
+        document.getElementById("placaStatus").innerHTML = "";
+        document.getElementById("cliente").focus();
+        
+        const btnLimpar = document.getElementById("btnLimpar");
+        const originalText = btnLimpar.innerHTML;
+        btnLimpar.innerHTML = "✅ Limpo!";
+        setTimeout(() => { btnLimpar.innerHTML = originalText; }, 1500);
+    }
+}
+
+// ==================== BANCO DE CLIENTES COM HISTÓRICO ====================
+let clientes = [];
+
+function carregarClientes() {
+    const dados = localStorage.getItem("wrs_clientes_com_historico_v5");
+    if(dados) {
+        clientes = JSON.parse(dados);
+    } else {
+        clientes = [];
+        salvarClientes();
+    }
+    renderizarListaClientes(clientes);
+    atualizarContador();
+}
+
+function salvarClientes() {
+    localStorage.setItem("wrs_clientes_com_historico_v5", JSON.stringify(clientes));
+    atualizarContador();
+}
+
+function atualizarContador() {
+    const contador = document.getElementById("contadorClientes");
+    if(contador) {
+        contador.innerHTML = clientes.length === 0 ? "Nenhum cliente cadastrado" : `${clientes.length} cliente(s) cadastrado(s)`;
+    }
+}
+
+function renderizarListaClientes(lista) {
+    const container = document.getElementById("listaClientes");
+    if(!container) return;
+    
+    if(lista.length === 0) {
+        container.innerHTML = '<div class="lista-vazia" style="text-align:center; padding:20px;">📭 Nenhum cliente cadastrado</div>';
+        return;
+    }
+    
+    container.innerHTML = lista.map((c, idx) => {
+        const totalServicos = c.historico ? c.historico.length : 0;
+        const totalGasto = c.historico ? c.historico.reduce((sum, s) => sum + parseFloat(s.valor || 0), 0) : 0;
+        return `
+        <div class="cliente-item">
+            <div class="cliente-info" onclick="carregarCliente(${idx})">
+                <div class="cliente-nome">${escapeHtml(c.nome)}</div>
+                <div>🔢 ${c.placa} | 🏍️ ${c.veiculo}</div>
+                <div style="font-size: 0.7rem; opacity: 0.7;">📋 ${totalServicos} serviço(s) | 💰 Total: R$ ${totalGasto.toFixed(2)}</div>
+            </div>
+            <div style="display: flex; gap: 5px;">
+                <button class="btn-pequeno" style="background: #06b6d4; width: auto;" onclick="verHistoricoCompleto(${idx})">📋 Ver OS</button>
+                <button class="btn-pequeno btn-danger" onclick="excluirCliente(event, ${idx})">🗑️</button>
+            </div>
+        </div>
+    `}).join('');
+}
+
+function verHistoricoCompleto(index) {
+    const cliente = clientes[index];
+    if(!cliente) return;
+    
+    const totalGasto = cliente.historico ? cliente.historico.reduce((sum, s) => sum + parseFloat(s.valor || 0), 0) : 0;
+    
+    document.getElementById("modalClienteNome").innerHTML = `📋 ${escapeHtml(cliente.nome)} - ${cliente.placa}`;
+    
+    const container = document.getElementById("listaHistorico");
+    if(!cliente.historico || cliente.historico.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:20px;">📭 Nenhuma ordem de serviço registrada ainda</div>';
+    } else {
+        container.innerHTML = `
+            <div class="resumo-cliente">
+                <p><strong>🏍️ Veículo:</strong> ${escapeHtml(cliente.veiculo)}</p>
+                <p><strong>📋 Total de OS:</strong> ${cliente.historico.length} serviço(s)</p>
+                <p><strong>💰 Total gasto:</strong> <span class="total-gasto">R$ ${totalGasto.toFixed(2)}</span></p>
+            </div>
+            ${cliente.historico.map((servico, i) => `
+                <div class="historico-item">
+                    <div class="historico-header">
+                        <span class="historico-data">📅 ${servico.data}</span>
+                    </div>
+                    <div class="historico-servico">
+                        <strong>🔧 Serviço realizado:</strong><br>
+                        ${servico.problema.replace(/\n/g, '<br>')}
+                    </div>
+                    <div class="historico-valor">💰 Valor: R$ ${parseFloat(servico.valor).toFixed(2)}</div>
+                    <div class="historico-mecanico">👨‍🔧 Mecânico: ${servico.mecanico || 'Não informado'}</div>
+                    <div class="historico-mecanico">📅 Previsão entrega: ${servico.dataEntrega || 'Não informada'}</div>
+                    <button class="btn-ver-os" onclick="verOSCompleta('${escapeHtml(cliente.nome)}', '${escapeHtml(cliente.placa)}', '${escapeHtml(cliente.veiculo)}', ${i})">📄 Ver OS Completa</button>
+                </div>
+            `).reverse().join('')}
+        `;
+    }
+    
+    document.getElementById("modalHistorico").style.display = "block";
+}
+
+function verOSCompleta(nome, placa, veiculo, index) {
+    const cliente = clientes.find(c => c.nome === nome && c.placa === placa);
+    if(!cliente || !cliente.historico[index]) return;
+    
+    const servico = cliente.historico[index];
+    const problemaFormatado = servico.problema.replace(/\n/g, '<br>');
+    
+    let logoHtml = fotoPerfilUrl ? `<img src="${fotoPerfilUrl}" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">` : `<div style="font-size: 2rem;">🔧</div>`;
+    
+    let pixHtml = cliente.chavePix ? `<div style="background: #e0f2fe; padding: 10px; border-radius: 8px; margin: 10px 0;"><strong>💳 CHAVE PIX:</strong><br><span style="font-family: monospace;">${escapeHtml(cliente.chavePix)}</span></div>` : '';
+    
+    let mecanicoHtml = servico.mecanico ? `<p><strong>👨‍🔧 Mecânico Responsável:</strong> ${escapeHtml(servico.mecanico)}</p>` : `<p><strong>👨‍🔧 Mecânico Responsável:</strong> _________________________</p>`;
+    
+    let entregaHtml = servico.dataEntrega ? `<p><strong>📅 Previsão de Entrega:</strong> ${servico.dataEntrega}</p>` : `<p><strong>📅 Previsão de Entrega:</strong> _________________________</p>`;
+    
+    osCompletaHTML = `
+        <div style="text-align: center; margin-bottom: 20px;">
+            ${logoHtml}
+            <div style="font-weight: 800; font-size: 1rem; margin-top: 5px;">WRS APK EXPRESS</div>
+            <hr style="margin: 10px 0;">
+        </div>
+        
+        <h2 style="text-align: center; font-size: 1.1rem;">📄 ORDEM DE SERVIÇO</h2>
+        
+        <table style="width: 100%; margin: 15px 0; font-size: 0.85rem;">
+            <tr><td style="padding: 5px 0;"><strong>📅 Data:</strong></td><td style="padding: 5px 0;">${servico.data}</td></tr>
+            <tr><td style="padding: 5px 0;"><strong>👤 Cliente:</strong></td><td style="padding: 5px 0;">${escapeHtml(nome)}</td></tr>
+            <tr><td style="padding: 5px 0;"><strong>🔢 Placa:</strong></td><td style="padding: 5px 0;"><strong>${escapeHtml(placa)}</strong></td></tr>
+            <tr><td style="padding: 5px 0;"><strong>🏍️ Veículo:</strong></td><td style="padding: 5px 0;">${escapeHtml(veiculo)}</td></tr>
+        </table>
+        
+        <div style="background: #f8fafc; padding: 12px; border-radius: 8px; margin: 10px 0; font-size: 0.85rem;">
+            <strong>⚠️ SERVIÇOS REALIZADOS:</strong><br>
+            <p style="margin-top: 8px; line-height: 1.5;">${problemaFormatado}</p>
+        </div>
+        
+        <div style="text-align: center; margin: 15px 0; padding: 10px; background: #e0f2fe; border-radius: 8px;">
+            <strong>💰 VALOR TOTAL: R$ ${parseFloat(servico.valor).toFixed(2)}</strong>
+        </div>
+        
+        ${pixHtml}
+        
+        <hr>
+        <div style="margin-top: 20px; font-size: 0.85rem;">
+            ${mecanicoHtml}
+            ${entregaHtml}
+            <p><strong>✅ Assinatura do Cliente:</strong> _________________________</p>
+        </div>
+        
+        <div class="frase-agradecimento">
+            🙏 Obrigado pela preferência! Volte sempre! 🙏
+        </div>
+    `;
+    
+    document.getElementById("osCompletaPreview").innerHTML = osCompletaHTML;
+    document.getElementById("modalOSCompleta").style.display = "block";
+}
+
+function baixarPDFModal() {
+    if(!osCompletaHTML) return;
+    
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = osCompletaHTML;
+    tempDiv.style.padding = "20px";
+    tempDiv.style.background = "white";
+    
+    html2pdf().set({
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: `WRS_OS_${Date.now()}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    }).from(tempDiv).save();
+}
+
+function fecharModal() {
+    document.getElementById("modalHistorico").style.display = "none";
+}
+
+function fecharModalOS() {
+    document.getElementById("modalOSCompleta").style.display = "none";
+}
+
+function buscarCliente() {
+    const termo = document.getElementById("buscarCliente").value.toLowerCase().trim();
+    if(termo === "") {
+        renderizarListaClientes(clientes);
+        return;
+    }
+    
+    const filtrados = clientes.filter(c => 
+        c.nome.toLowerCase().includes(termo) || 
+        c.placa.toLowerCase().includes(termo) ||
+        c.veiculo.toLowerCase().includes(termo)
+    );
+    renderizarListaClientes(filtrados);
+}
+
+function carregarCliente(index) {
+    const cliente = clientes[index];
+    if(cliente) {
+        document.getElementById("cliente").value = cliente.nome;
+        document.getElementById("placa").value = cliente.placa;
+        document.getElementById("veiculo").value = cliente.veiculo;
+        document.getElementById("problema").value = "";
+        document.getElementById("valor").value = "";
+        document.getElementById("chavePix").value = cliente.chavePix || "";
+        document.getElementById("mecanico").value = "";
+        document.getElementById("dataEntrega").value = "";
+        validarPlaca(cliente.placa);
+        
+        const btnGerar = document.getElementById("btnGerar");
+        const originalText = btnGerar.innerHTML;
+        btnGerar.innerHTML = "✅ Cliente carregado!";
+        setTimeout(() => { btnGerar.innerHTML = originalText; }, 1500);
+        
+        document.querySelector('.card:first-of-type').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function excluirCliente(event, index) {
+    event.stopPropagation();
+    if(confirm(`Deseja excluir "${clientes[index].nome}" e todo seu histórico?`)) {
+        clientes.splice(index, 1);
+        salvarClientes();
+        renderizarListaClientes(clientes);
+        limparBusca();
+    }
+}
+
+function limparBusca() {
+    document.getElementById("buscarCliente").value = "";
+    renderizarListaClientes(clientes);
+}
+
+function limparTodosClientes() {
+    if(clientes.length === 0) {
+        alert("Nenhum cliente cadastrado.");
+        return;
+    }
+    
+    if(confirm(`⚠️ Remover TODOS os ${clientes.length} clientes e seus históricos?`)) {
+        clientes = [];
+        salvarClientes();
+        renderizarListaClientes(clientes);
+        limparBusca();
+        alert("✅ Todos os clientes removidos!");
+    }
+}
+
+function salvarClienteAtual() {
+    const nome = document.getElementById("cliente").value.trim();
+    const placa = document.getElementById("placa").value.trim().toUpperCase();
+    const veiculo = document.getElementById("veiculo").value.trim();
+    const problema = document.getElementById("problema").value.trim();
+    const valor = document.getElementById("valor").value;
+    const chavePix = document.getElementById("chavePix").value.trim();
+    const mecanico = document.getElementById("mecanico").value.trim();
+    const dataEntrega = document.getElementById("dataEntrega").value;
+    
+    if(!nome || !placa || !veiculo || !problema || !valor || parseFloat(valor) <= 0) {
+        alert("❌ Preencha todos os campos obrigatórios!");
+        return;
+    }
+    
+    const dataFormatada = dataEntrega ? new Date(dataEntrega).toLocaleString('pt-BR') : "";
+    
+    const data = new Date().toLocaleString('pt-BR');
+    
+    const novaOS = {
+        data: data,
+        problema: problema,
+        valor: valor,
+        mecanico: mecanico,
+        dataEntrega: dataFormatada
+    };
+    
+    const existeIndex = clientes.findIndex(c => c.placa === placa);
+    
+    if(existeIndex !== -1) {
+        if(confirm(`Cliente com placa ${placa} já existe. Deseja adicionar este serviço ao histórico?`)) {
+            if(!clientes[existeIndex].historico) {
+                clientes[existeIndex].historico = [];
+            }
+            clientes[existeIndex].historico.push(novaOS);
+            clientes[existeIndex].valor = valor;
+            clientes[existeIndex].chavePix = chavePix;
+            salvarClientes();
+            renderizarListaClientes(clientes);
+            alert(`✅ Serviço adicionado ao histórico de "${nome}"!`);
+        }
+    } else {
+        const novoCliente = {
+            nome: nome,
+            placa: placa,
+            veiculo: veiculo,
+            chavePix: chavePix,
+            valor: valor,
+            historico: [novaOS]
+        };
+        clientes.push(novoCliente);
+        salvarClientes();
+        renderizarListaClientes(clientes);
+        alert(`✅ Cliente "${nome}" cadastrado com histórico!`);
+    }
+    
+    limparBusca();
+    fecharPreview();
+}
+
+// ==================== MÁSCARA DE PLACA ====================
+function aplicarMascaraPlaca(input) {
+    let valor = input.value.toUpperCase();
+    valor = valor.replace(/[^A-Z0-9]/g, '');
+    
+    if(valor.length <= 3) {
+        valor = valor;
+    } else if(valor.length <= 4) {
+        valor = valor.slice(0,3) + '-' + valor.slice(3);
+    } else if(valor.length <= 5) {
+        valor = valor.slice(0,3) + '-' + valor.slice(3,4) + valor.slice(4);
+    } else if(valor.length <= 6) {
+        valor = valor.slice(0,3) + '-' + valor.slice(3,4) + valor.slice(4,5) + valor.slice(5);
+    } else {
+        valor = valor.slice(0,3) + '-' + valor.slice(3,4) + valor.slice(4,5) + valor.slice(5,7);
+    }
+    
+    input.value = valor.slice(0,8);
+    validarPlaca(valor);
+}
+
+function validarPlaca(placa) {
+    const statusDiv = document.getElementById("placaStatus");
+    if(!statusDiv) return;
+    
+    const placaLimpa = placa.replace('-', '').toUpperCase();
+    const placaMercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/;
+    const placaAntiga = /^[A-Z]{3}[0-9]{4}$/;
+    
+    if(placaLimpa.length === 7 && (placaAntiga.test(placaLimpa) || placaMercosul.test(placaLimpa))) {
+        statusDiv.innerHTML = "✅ Placa válida";
+        statusDiv.style.color = "#10b981";
+        return true;
+    } else if(placaLimpa.length > 0 && placaLimpa.length < 7) {
+        statusDiv.innerHTML = "⚠️ Placa incompleta";
+        statusDiv.style.color = "#f59e0b";
+        return false;
+    } else {
+        statusDiv.innerHTML = "";
+        return false;
+    }
+}
+
+// ==================== GERAR ORDEM DE SERVIÇO ====================
+function gerarOS() {
+    let cliente = document.getElementById("cliente").value.trim();
+    let placa = document.getElementById("placa").value.trim();
+    let veiculo = document.getElementById("veiculo").value.trim();
+    let problema = document.getElementById("problema").value.trim();
+    let valor = document.getElementById("valor").value;
+    let chavePix = document.getElementById("chavePix").value.trim();
+    let mecanico = document.getElementById("mecanico").value.trim();
+    let dataEntrega = document.getElementById("dataEntrega").value;
+    
+    if(!cliente || !placa || !veiculo || !problema || !valor || parseFloat(valor) <= 0) {
+        alert("❌ Preencha todos os campos obrigatórios!");
+        return;
+    }
+    
+    if(!validarPlaca(placa)) {
+        alert("⚠️ Verifique o formato da placa!");
+        return;
+    }
+    
+    let data = new Date().toLocaleDateString('pt-BR');
+    let hora = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    let problemaFormatado = escapeHtml(problema).replace(/\n/g, '<br>');
+    
+    let dataEntregaFormatada = "";
+    if(dataEntrega) {
+        const dataObj = new Date(dataEntrega);
+        dataEntregaFormatada = dataObj.toLocaleDateString('pt-BR') + " às " + dataObj.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    }
+    
+    let logoHtml = fotoPerfilUrl ? `<img src="${fotoPerfilUrl}" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">` : `<div style="font-size: 2.5rem;">🔧</div>`;
+    
+    let pixHtml = chavePix ? `<div style="background: #e0f2fe; padding: 10px; border-radius: 8px; margin: 10px 0;"><strong>💳 CHAVE PIX:</strong><br><span style="font-family: monospace;">${escapeHtml(chavePix)}</span></div>` : '';
+    
+    let mecanicoHtml = mecanico ? `<p><strong>👨‍🔧 Mecânico Responsável:</strong> ${escapeHtml(mecanico)}</p>` : `<p><strong>👨‍🔧 Mecânico Responsável:</strong> _________________________</p>`;
+    
+    let entregaHtml = dataEntregaFormatada ? `<p><strong>📅 Previsão de Entrega:</strong> ${dataEntregaFormatada}</p>` : `<p><strong>📅 Previsão de Entrega:</strong> _________________________</p>`;
+    
+    let html = `
+        <div style="text-align: center; margin-bottom: 20px;">
+            ${logoHtml}
+            <div style="font-weight: 800; font-size: 1.1rem;">WRS APK EXPRESS</div>
+            <hr style="margin: 10px 0;">
+        </div>
+        
+        <h2 style="text-align: center; font-size: 1.2rem;">📄 ORDEM DE SERVIÇO</h2>
+        
+        <table style="width: 100%; margin: 15px 0;">
+            <tr><td style="padding: 8px 0;"><strong>📅 Data de Abertura:</strong></td><td style="padding: 8px 0;">${data} às ${hora}</td></tr>
+            <tr><td style="padding: 8px 0;"><strong>👤 Cliente:</strong></td><td style="padding: 8px 0;">${escapeHtml(cliente)}</td></tr>
+            <tr><td style="padding: 8px 0;"><strong>🔢 Placa:</strong></td><td style="padding: 8px 0;"><strong>${escapeHtml(placa)}</strong></td></tr>
+            <tr><td style="padding: 8px 0;"><strong>🏍️ Veículo:</strong></td><td style="padding: 8px 0;">${escapeHtml(veiculo)}</td></tr>
+        </table>
+        
+        <div style="background: #f8fafc; padding: 12px; border-radius: 8px;">
+            <strong>⚠️ SERVIÇOS A SEREM REALIZADOS:</strong><br>
+            <p style="margin-top: 8px; line-height: 1.6;">${problemaFormatado}</p>
+        </div>
+        
+        <div style="text-align: center; margin: 15px 0; padding: 10px; background: #e0f2fe; border-radius: 8px;">
+            <strong>💰 VALOR TOTAL: R$ ${parseFloat(valor).toFixed(2)}</strong>
+        </div>
+        
+        ${pixHtml}
+        
+        <hr>
+        <div style="margin-top: 20px;">
+            ${mecanicoHtml}
+            ${entregaHtml}
+            <p><strong>✅ Assinatura do Cliente:</strong> _________________________</p>
+        </div>
+        
+        <div class="frase-agradecimento">
+            🙏 Obrigado pela preferência! Volte sempre! 🙏
+        </div>
+    `;
+    
+    document.getElementById("osPreview").innerHTML = html;
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("resultado").scrollIntoView({ behavior: 'smooth' });
+}
+
+function fecharPreview() {
+    document.getElementById("resultado").style.display = "none";
+}
+
+function escapeHtml(texto) {
+    if(!texto) return '';
+    return texto.replace(/[&<>]/g, function(m) {
+        return m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;');
+    });
+}
+
+function baixarPDF() {
+    let element = document.getElementById("osPreview");
+    if(!element.innerHTML.trim()) {
+        alert("❌ Gere uma OS primeiro!");
+        return;
+    }
+    
+    const cliente = document.getElementById("cliente").value.trim() || "cliente";
+    const dataAtual = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
+    
+    html2pdf().set({
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: `WRS_OS_${cliente}_${dataAtual}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    }).from(element).save();
+}
+
+function enviarWhats() {
+    let cliente = document.getElementById("cliente").value.trim();
+    let placa = document.getElementById("placa").value.trim();
+    let veiculo = document.getElementById("veiculo").value.trim();
+    let problema = document.getElementById("problema").value.trim();
+    let valor = document.getElementById("valor").value;
+    let chavePix = document.getElementById("chavePix").value.trim();
+    let mecanico = document.getElementById("mecanico").value.trim();
+    let dataEntrega = document.getElementById("dataEntrega").value;
+    let data = new Date().toLocaleDateString('pt-BR');
+    
+    let dataEntregaFormatada = "";
+    if(dataEntrega) {
+        const dataObj = new Date(dataEntrega);
+        dataEntregaFormatada = dataObj.toLocaleDateString('pt-BR') + " às " + dataObj.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    }
+    
+    if(!cliente) {
+        alert("❌ Gere uma OS primeiro!");
+        return;
+    }
+    
+    let mensagem = `🏪 *WRS APK EXPRESS*\n📄 *ORDEM DE SERVIÇO*\n━━━━━━━━━━━━━━━━━━\n\n📅 Data: ${data}\n👤 Cliente: ${cliente}\n🔢 Placa: ${placa}\n🏍️ Veículo: ${veiculo}\n\n⚠️ *Serviços:*\n${problema}\n\n💰 *Valor: R$ ${parseFloat(valor).toFixed(2)}*${chavePix ? `\n\n💳 *PIX:* ${chavePix}` : ''}${mecanico ? `\n👨‍🔧 *Mecânico:* ${mecanico}` : ''}${dataEntregaFormatada ? `\n📅 *Previsão de Entrega:* ${dataEntregaFormatada}` : ''}\n\n━━━━━━━━━━━━━━━━━━\n🙏 *Obrigado pela preferência!* 🏍️💨`;
+    
+    window.open("https://wa.me/?text=" + encodeURIComponent(mensagem), "_blank");
+}
+
+// ==================== EVENTOS ====================
+document.addEventListener("DOMContentLoaded", () => {
+    carregarFotoPerfil();
+    carregarClientes();
+    
+    document.getElementById("placa").addEventListener("input", function(e) { aplicarMascaraPlaca(this); });
+    document.getElementById("buscarCliente").addEventListener("keyup", (e) => { if(e.key === "Enter") buscarCliente(); });
+    
+    window.onclick = function(event) {
+        if (event.target === document.getElementById("modalHistorico")) {
+            fecharModal();
+        }
+        if (event.target === document.getElementById("modalOSCompleta")) {
+            fecharModalOS();
+        }
+    };
+});
+</script>
+
+</body>
+</html>
