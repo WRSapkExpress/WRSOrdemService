@@ -674,9 +674,11 @@ function limparFormulario() {
         document.getElementById("cliente").focus();
         
         const btnLimpar = document.getElementById("btnLimpar");
-        const originalText = btnLimpar.innerHTML;
-        btnLimpar.innerHTML = "✅ Limpo!";
-        setTimeout(() => { btnLimpar.innerHTML = originalText; }, 1500);
+        if(btnLimpar) {
+            const originalText = btnLimpar.innerHTML;
+            btnLimpar.innerHTML = "✅ Limpo!";
+            setTimeout(() => { btnLimpar.innerHTML = originalText; }, 1500);
+        }
     }
 }
 
@@ -1139,6 +1141,7 @@ function baixarPDF() {
     }).from(element).save();
 }
 
+// ==================== ENVIAR WHATSAPP CORRIGIDO ====================
 function enviarWhats() {
     let cliente = document.getElementById("cliente").value.trim();
     let placa = document.getElementById("placa").value.trim();
@@ -1150,20 +1153,65 @@ function enviarWhats() {
     let dataEntrega = document.getElementById("dataEntrega").value;
     let data = new Date().toLocaleDateString('pt-BR');
     
+    // Verificar se há uma OS gerada
+    if(!cliente) {
+        alert("❌ Por favor, gere uma Ordem de Serviço primeiro!");
+        return;
+    }
+    
+    // Formatar data de entrega
     let dataEntregaFormatada = "";
     if(dataEntrega) {
         const dataObj = new Date(dataEntrega);
         dataEntregaFormatada = dataObj.toLocaleDateString('pt-BR') + " às " + dataObj.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
     }
     
-    if(!cliente) {
-        alert("❌ Gere uma OS primeiro!");
-        return;
+    // Construir a mensagem linha por linha
+    let mensagem = "";
+    mensagem += "🏪 *WRS APK EXPRESS*\n";
+    mensagem += "📄 *ORDEM DE SERVIÇO*\n";
+    mensagem += "━━━━━━━━━━━━━━━━━━\n\n";
+    mensagem += "📅 Data: " + data + "\n";
+    mensagem += "👤 Cliente: " + cliente + "\n";
+    mensagem += "🔢 Placa: " + placa + "\n";
+    mensagem += "🏍️ Veículo: " + veiculo + "\n\n";
+    mensagem += "⚠️ *SERVIÇOS:*\n";
+    mensagem += problema + "\n\n";
+    mensagem += "💰 *VALOR: R$ " + parseFloat(valor).toFixed(2) + "*\n\n";
+    
+    if(chavePix) {
+        mensagem += "💳 *PIX:* " + chavePix + "\n\n";
     }
     
-    let mensagem = `🏪 *WRS APK EXPRESS*\n📄 *ORDEM DE SERVIÇO*\n━━━━━━━━━━━━━━━━━━\n\n📅 Data: ${data}\n👤 Cliente: ${cliente}\n🔢 Placa: ${placa}\n🏍️ Veículo: ${veiculo}\n\n⚠️ *Serviços:*\n${problema}\n\n💰 *Valor: R$ ${parseFloat(valor).toFixed(2)}*${chavePix ? `\n\n💳 *PIX:* ${chavePix}` : ''}${mecanico ? `\n👨‍🔧 *Mecânico:* ${mecanico}` : ''}${dataEntregaFormatada ? `\n📅 *Previsão de Entrega:* ${dataEntregaFormatada}` : ''}\n\n━━━━━━━━━━━━━━━━━━\n🙏 *Obrigado pela preferência!* 🏍️💨`;
+    if(mecanico) {
+        mensagem += "👨‍🔧 *Mecânico:* " + mecanico + "\n\n";
+    }
     
-    window.open("https://wa.me/?text=" + encodeURIComponent(mensagem), "_blank");
+    if(dataEntregaFormatada) {
+        mensagem += "📅 *Previsão de Entrega:* " + dataEntregaFormatada + "\n\n";
+    }
+    
+    mensagem += "━━━━━━━━━━━━━━━━━━\n";
+    mensagem += "🙏 *Obrigado pela preferência!* 🏍️💨";
+    
+    // Codificar a mensagem para URL
+    let mensagemCodificada = encodeURIComponent(mensagem);
+    
+    // Criar link do WhatsApp (sem número definido, usuário escolhe o contato)
+    let linkWhatsApp = "https://wa.me/?text=" + mensagemCodificada;
+    
+    // Tentar abrir em nova aba/janela
+    try {
+        window.open(linkWhatsApp, "_blank");
+    } catch(e) {
+        // Fallback: criar um link temporário
+        let tempLink = document.createElement('a');
+        tempLink.href = linkWhatsApp;
+        tempLink.target = "_blank";
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+    }
 }
 
 // ==================== EVENTOS ====================
@@ -1171,14 +1219,25 @@ document.addEventListener("DOMContentLoaded", () => {
     carregarFotoPerfil();
     carregarClientes();
     
-    document.getElementById("placa").addEventListener("input", function(e) { aplicarMascaraPlaca(this); });
-    document.getElementById("buscarCliente").addEventListener("keyup", (e) => { if(e.key === "Enter") buscarCliente(); });
+    const placaInput = document.getElementById("placa");
+    if(placaInput) {
+        placaInput.addEventListener("input", function(e) { aplicarMascaraPlaca(this); });
+    }
     
+    const buscarInput = document.getElementById("buscarCliente");
+    if(buscarInput) {
+        buscarInput.addEventListener("keyup", (e) => { if(e.key === "Enter") buscarCliente(); });
+    }
+    
+    // Fechar modais ao clicar fora
     window.onclick = function(event) {
-        if (event.target === document.getElementById("modalHistorico")) {
+        const modalHistorico = document.getElementById("modalHistorico");
+        const modalOS = document.getElementById("modalOSCompleta");
+        
+        if (event.target === modalHistorico) {
             fecharModal();
         }
-        if (event.target === document.getElementById("modalOSCompleta")) {
+        if (event.target === modalOS) {
             fecharModalOS();
         }
     };
